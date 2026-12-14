@@ -34,8 +34,7 @@ int day17(char *filename)
         // max vx is when one step just clips the right edge
         int day17b = 0;
         for (int vy = vy_min; vy <= vy_max; vy++) {
-            int vx = x2;  // fastest possible is one step clips the right edge
-            while (vx*(vx+1)/2 >= x1) {
+            for (int vx = x2; vx*(vx+1)/2 >= x1; vx--) {
                 // run trajectory until either intersection or below bottom and going down
                 int x = 0, y = 0, vxt = vx, vyt = vy;
                 while ((x <= x2) && !((y<y1)&&(vyt<0))) {
@@ -45,7 +44,6 @@ int day17(char *filename)
                         break;
                     }
                 }
-                vx--;
             }
         }
         printf("day 17b: %d unique firing velocities\n", day17b);
