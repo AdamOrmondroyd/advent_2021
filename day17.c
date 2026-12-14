@@ -22,12 +22,11 @@ int day17(char *filename)
 
         // part a
         int vy_max = abs(y1) - 1;
-        printf("max height %d\n", vy_max * (vy_max + 1) / 2);
+        printf("day 17a: max height = %d\n", vy_max * (vy_max + 1) / 2);
 
         // part b
         int vy_min = y1;  // in one step, gets fired down and just clips the bottom
         // at least i have a search range now
-        printf("vy = %d — %d\n", vy_min, vy_max);
         // x can be computed using sum of integers running backwards in time from its end point
         // oh well end point is then just sum — ah now i recognise the part a formula!
         // work out time when
@@ -49,7 +48,7 @@ int day17(char *filename)
                 vx--;
             }
         }
-        printf("day 17b: %d\n", day17b);
+        printf("day 17b: %d unique firing velocities\n", day17b);
     } else {
         perror(filename);
         return 1;
